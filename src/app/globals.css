@@ -1,26 +1,101 @@
 @import "tailwindcss";
 
+@plugin "tailwindcss-animate";
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Background: Soft off-white */
+  --background: 60 9% 98%;
+  /* Foreground: Near-black */
+  --foreground: 0 0% 10%;
+
+  /* Muted: Warm gray */
+  --muted: 40 6% 90%;
+  --muted-foreground: 0 0% 40%;
+
+  /* Card: White or very slightly off-white */
+  --card: 0 0% 100%;
+  --card-foreground: 0 0% 10%;
+
+  /* Popover */
+  --popover: 0 0% 100%;
+  --popover-foreground: 0 0% 10%;
+
+  /* Border */
+  --border: 240 5.9% 90%;
+  --input: 240 5.9% 90%;
+
+  /* Primary: Near black (or could use the teal as primary, but user said "Text: near-black for primary")
+     Let's use the dark text as primary action color for a clean look, or the Teal.
+     User said: "Accent: 1–2 brand colors (e.g., a refined teal + soft amber) used for buttons, links"
+     So Primary Button = Teal.
+  */
+  /* Teal 700: #0F766E -> 175 77% 26% */
+  --primary: 175 77% 26%;
+  --primary-foreground: 0 0% 100%;
+
+  /* Secondary: Soft Amber / Muted */
+  /* Amber 500: #F59E0B -> 37 92% 50% */
+  --secondary: 37 92% 50%;
+  --secondary-foreground: 0 0% 100%;
+
+  /* Accent: Used for hover states etc */
+  --accent: 175 30% 94%; /* Light teal wash */
+  --accent-foreground: 175 77% 26%;
+
+  --destructive: 0 84.2% 60.2%;
+  --destructive-foreground: 0 0% 98%;
+
+  --ring: 175 77% 26%;
+
+  --radius: 0.5rem;
+
+  /* Chart colors (placeholders) */
+  --chart-1: 12 76% 61%;
+  --chart-2: 173 58% 39%;
+  --chart-3: 197 37% 24%;
+  --chart-4: 43 74% 66%;
+  --chart-5: 27 87% 67%;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+  --color-chart-1: hsl(var(--chart-1));
+  --color-chart-2: hsl(var(--chart-2));
+  --color-chart-3: hsl(var(--chart-3));
+  --color-chart-4: hsl(var(--chart-4));
+  --color-chart-5: hsl(var(--chart-5));
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+
+  --font-mono: var(--font-geist-mono);
+  --font-serif: var(--font-instrument-serif);
+  
+  /* Extend sans to use mono as primary UI font per user request "Geist Mono as the primary UI font" */
+  --font-sans: var(--font-geist-mono); 
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
 }

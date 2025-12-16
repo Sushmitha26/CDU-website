@@ -1,0 +1,27 @@
+import React from "react";
+
+interface YouTubeEmbedProps {
+  videoId: string;
+  title?: string;
+}
+
+export function YouTubeEmbed({ videoId, title = "YouTube video" }: YouTubeEmbedProps) {
+  return (
+    <div className="relative aspect-video w-full overflow-hidden rounded-xl bg-muted">
+      <iframe
+        className="absolute inset-0 h-full w-full"
+        src={`https://www.youtube.com/embed/${videoId}`}
+        title={title}
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerPolicy="strict-origin-when-cross-origin"
+        allowFullScreen
+      />
+    </div>
+  );
+}
+
+
+
+
+
+
